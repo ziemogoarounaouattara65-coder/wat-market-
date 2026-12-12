@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAT MARKET - Korhogo et environnants</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#FFF8F0;padding-bottom:90px}
+.header{background:#0F5C3F;color:white;padding:25px 18px 20px}
+.header h1{font-size:32px;letter-spacing:1px}
+.header p{color:#FFD9A0;font-size:13px;margin-top:4px}
+.header b{font-size:14px}
+.search{margin:15px;background:white;border-radius:25px;padding:13px 15px;display:flex;gap:8px;border:1px solid #eee}
+.search input{border:none;outline:none;width:100%;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 15px 10px}
+.cat{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1.5px solid #FF6B00;background:white;font-weight:bold;font-size:13px;cursor:pointer}
+.cat.active{background:#FF6B00;color:white}
+h2{padding:5px 15px;font-size:18px}
+.card{background:white;margin:12px 15px;border-radius:16px;display:flex;gap:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.card img{width:95px;height:95px;object-fit:cover;border-radius:12px;background:#eee}
+.card h3{font-size:16px}
+.price{color:#FF6B00;font-weight:bold;font-size:17px;margin:4px 0}
+.seller{color:#777;font-size:12px}
+.wa{background:#25D366;color:white;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:bold;display:inline-block;margin-top:8px}
+.publish{position:fixed;bottom:0;left:0;right:0;background:#FF6B00;color:white;text-align:center;padding:16px;font-weight:bold;font-size:16px;text-decoration:none}
+.plans{background:white;margin:15px;border-radius:16px;padding:15px}
+.plans div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px}
+.plans b{color:#0F5C3F}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>WAT MARKET</h1>
+<p>Korhogo et environnants • Sinématiali • Ferké • Boundiali</p>
+<b>Achetez & Vendez près de chez vous</b>
+</div>
+
+<div class="search">🔍 <input id="search" placeholder="Rechercher : pagne, moto, iPhone..." oninput="filtrer()"></div>
+
+<div class="cats">
+<span class="cat active" onclick="filtrerCat('tout',this)">Tout</span>
+<span class="cat" onclick="filtrerCat('Habits',this)">Habits</span>
+<span class="cat" onclick="filtrerCat('Téléphones',this)">Téléphones</span>
+<span class="cat" onclick="filtrerCat('Motos',this)">Motos</span>
+<span class="cat" onclick="filtrerCat('Maisons',this)">Maisons</span>
+<span class="cat" onclick="filtrerCat('Terrains',this)">Terrains</span>
+</div>
+
+<h2>Annonces à Korhogo</h2>
+<div id="liste"></div>
+
+<div class="plans">
+<h3>💰 Publier mon produit</h3>
+<div><span>Basique - 7 jours</span><b>500 F</b></div>
+<div><span>Standard - 14 jours + Vérifié</span><b>1 000 F</b></div>
+<div><span>Premium - 30 jours en haut</span><b>2 000 F</b></div>
+<p style="font-size:13px;margin-top:10px">1. Envoie ton produit sur WhatsApp<br>2. Envoie le paiement par Wave au <b>01 42 08 74 88</b><br>3. On publie ton produit</p>
+</div>
+
+<a class="publish" href="https://wa.me/2250142087488?text=Bonjour%20WAT%20MARKET%2C%20je%20veux%20publier%20mon%20produit.%20Voici%20ma%20photo%20et%20mon%20prix%20:">+ PUBLIER MON PRODUIT - 500 F</a>
+
+<script>
+const produits=[{n:"Parfums",p:"10000FCFA/Unité",v:"ABIDJAN - KDSHOP",c:"Habits",img:"https://postimg.cc/gallery/773NbGB",tel:"2250564587166"},
+];
+let catActuelle='tout';
+function afficher(liste){
+document.getElementById('liste').innerHTML=liste.map(pr=>`
+<div class="card">
+<img src="${pr.img}">
+<div><h3>${pr.n}</h3><div class="price">${pr.p}</div><div class="seller">${pr.v} • ${pr.c}</div>
+<a class="wa" href="https://wa.me/2250142087488?text=Bonjour%2C%20je%20veux%20acheter%20${encodeURIComponent(pr.n)}%20à%20${encodeURIComponent(pr.p)}%20sur%20WAT%20MARKET">WhatsApp</a></div></div>`).join('');
+}
+function filtrer(){
+let q=document.getElementById('search').value.toLowerCase();
+afficher(produits.filter(p=>(catActuelle==='tout'||p.c===catActuelle)&&(p.n.toLowerCase().includes(q))));
+}
+function filtrerCat(c,el){
+catActuelle=c;
+document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
+filtrer();
+}
+afficher(produits);
+</script>
+</body>
+</html>
